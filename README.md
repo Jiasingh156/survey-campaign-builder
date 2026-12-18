@@ -9,6 +9,19 @@ A production-quality **Survey Campaign Builder** built with React, Vite, and Tai
 
 ---
 
+## Screenshots
+
+### 1. Styling Inspector & Live Mobile Preview (Question + Additional Comments)
+![Styling Inspector & Live Mobile Preview](./docs/screenshots/styling-inspector-overview.jpg)
+
+### 2. CTA Button Styling & Interactive Option Selection
+![CTA Button Styling & Option Selection](./docs/screenshots/styling-cta-preview.jpg)
+
+### 3. Content Editor — Thank You Page & Lottie Animation Preview
+![Thank You Page & Lottie Animation Preview](./docs/screenshots/content-thankyou-lottie.jpg)
+
+---
+
 ## Architecture & Engineering Highlights
 
 - **Centralized Predictable State (`useReducer` + Context API):** All Content and Styling updates are handled through structured reducer actions in [`campaignReducer.js`](./src/context/campaignReducer.js) and [`CampaignContext.jsx`](./src/context/CampaignContext.jsx), enabling predictable state updates and instant Live Mobile Preview synchronization without prop drilling.
@@ -70,6 +83,8 @@ A production-quality **Survey Campaign Builder** built with React, Vite, and Tai
 
 ```text
 survey-campaign-builder/
+├── docs/
+│   └── screenshots/                 # README preview screenshots
 ├── index.html
 ├── package.json
 ├── postcss.config.js
