@@ -28,7 +28,7 @@ export default function TypographyStyleGroup({
           <select
             value={value.fontFamily}
             onChange={(e) => onChange({ fontFamily: e.target.value })}
-            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-800 shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-800 shadow-sm outline-none transition hover:border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
           >
             {FONT_OPTIONS.map((f) => (
               <option key={f.label} value={f.value}>
@@ -55,7 +55,7 @@ export default function TypographyStyleGroup({
             <select
               value={value.fontWeight || '400'}
               onChange={(e) => onChange(buildFontWeightPatch(e.target.value))}
-              className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-800 shadow-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
+              className="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-800 shadow-sm outline-none transition hover:border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15"
             >
               {FONT_WEIGHT_OPTIONS.map((w) => (
                 <option key={w.value} value={w.value}>

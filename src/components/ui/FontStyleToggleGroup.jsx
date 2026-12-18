@@ -30,9 +30,9 @@ export default function FontStyleToggleGroup({
               }
               title={item.label}
               aria-pressed={active}
-              className={`flex flex-1 items-center justify-center rounded-md transition ${
+              className={`flex flex-1 items-center justify-center rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                 active
-                  ? 'bg-white text-indigo-600 shadow-sm'
+                  ? 'bg-white text-indigo-600 shadow-sm ring-1 ring-slate-200/60'
                   : 'text-slate-500 hover:text-slate-800'
               }`}
             >

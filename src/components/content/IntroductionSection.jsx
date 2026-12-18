@@ -80,12 +80,12 @@ export default function IntroductionSection() {
           {questions.map((q, idx) => (
             <div
               key={q.id}
-              className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 transition hover:border-indigo-200 hover:bg-white"
+              className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3 transition hover:border-indigo-200 hover:bg-white hover:shadow-sm"
             >
               <button
                 type="button"
                 onClick={() => selectQuestionSection(idx)}
-                className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                className="flex min-w-0 flex-1 items-center gap-3 rounded-lg text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
               >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-xs font-bold text-indigo-700">
                   Q{idx + 1}

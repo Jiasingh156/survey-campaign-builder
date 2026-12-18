@@ -145,7 +145,7 @@ export default function TopHeader({ mobileView, onToggleMobileView }) {
           <div
             role="group"
             aria-label="History controls"
-            className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 shadow-sm"
+            className="inline-flex h-8 items-center rounded-lg border border-slate-200 bg-white p-0.5 shadow-sm"
           >
             <button
               type="button"
@@ -153,18 +153,18 @@ export default function TopHeader({ mobileView, onToggleMobileView }) {
               disabled={!canUndo}
               aria-label="Undo"
               title="Undo (Ctrl+Z / Cmd+Z)"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
+              className="inline-flex h-full w-7 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
             >
               <Undo2 className="h-3.5 w-3.5" />
             </button>
-            <div className="mx-0.5 h-4 w-px bg-slate-200" />
+            <div className="mx-0.5 h-3.5 w-px bg-slate-200" />
             <button
               type="button"
               onClick={redo}
               disabled={!canRedo}
               aria-label="Redo"
               title="Redo (Ctrl+Shift+Z / Cmd+Shift+Z)"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
+              className="inline-flex h-full w-7 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
             >
               <Redo2 className="h-3.5 w-3.5" />
             </button>
@@ -176,7 +176,7 @@ export default function TopHeader({ mobileView, onToggleMobileView }) {
             onClick={onToggleMobileView}
             aria-label={mobileView === 'preview' ? 'Back to Editor' : 'Open Live Preview'}
             title={mobileView === 'preview' ? 'Back to Editor' : 'Live Preview'}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 lg:hidden"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 lg:hidden"
           >
             <Smartphone className="h-3.5 w-3.5 text-indigo-600" />
             <span>{mobileView === 'preview' ? 'Editor' : 'Preview'}</span>
@@ -193,7 +193,7 @@ export default function TopHeader({ mobileView, onToggleMobileView }) {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:px-2.5"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 sm:px-2.5 text-xs font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             title="Import campaign JSON"
             aria-label="Import campaign JSON"
           >
@@ -204,7 +204,7 @@ export default function TopHeader({ mobileView, onToggleMobileView }) {
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:px-2.5"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 sm:px-2.5 text-xs font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
             title="Export campaign configuration as JSON"
             aria-label="Export campaign JSON"
           >
@@ -213,7 +213,7 @@ export default function TopHeader({ mobileView, onToggleMobileView }) {
           </button>
 
           {confirmReset ? (
-            <div className="flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2 py-1">
+            <div className="flex h-8 items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2">
               <span className="text-[11px] font-medium text-rose-700">Reset?</span>
               <button
                 type="button"
@@ -237,7 +237,7 @@ export default function TopHeader({ mobileView, onToggleMobileView }) {
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 sm:px-2.5"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 sm:px-2.5 text-xs font-medium text-slate-600 shadow-sm transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
               title="Reset campaign to defaults"
             >
               <RotateCcw className="h-3.5 w-3.5" />

@@ -68,7 +68,7 @@ export default function SpacingBox({
           type="button"
           onClick={() => setLinked((prev) => !prev)}
           title={linked ? 'Unlink individual values' : 'Link all 4 values'}
-          className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium transition ${
+          className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
             linked
               ? 'bg-indigo-50 text-indigo-600'
               : 'text-slate-400 hover:bg-slate-100 hover:text-slate-600'
@@ -84,7 +84,7 @@ export default function SpacingBox({
           return (
             <div
               key={field.key}
-              className="flex flex-col rounded-lg border border-slate-200 bg-white px-2 py-1.5 shadow-sm focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15"
+              className="flex flex-col rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 shadow-sm transition hover:border-slate-300 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15"
             >
               <span className="text-[10px] font-medium text-slate-400">{field.label}</span>
               <div className="flex items-center">
@@ -104,10 +104,10 @@ export default function SpacingBox({
                       e.currentTarget.blur();
                     }
                   }}
-                  className="w-full min-w-0 bg-transparent text-xs font-medium text-slate-800 outline-none"
+                  className="no-spinner w-full min-w-0 bg-transparent text-xs font-medium tabular-nums text-slate-800 outline-none"
                   aria-label={`${label || mode} ${field.label}`}
                 />
-                <span className="text-[10px] text-slate-400">px</span>
+                <span className="ml-0.5 text-[10px] text-slate-400">px</span>
               </div>
             </div>
           );
