@@ -48,25 +48,6 @@ export default function IntroductionSection() {
             />
           </div>
         </div>
-
-        {/* Quick presets */}
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
-          <span className="text-xs font-medium text-slate-500">Quick presets:</span>
-          {[1, 2, 3, 5].map((preset) => (
-            <button
-              key={preset}
-              type="button"
-              onClick={() => handlePageCountChange(preset)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
-                pageCount === preset
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80'
-              }`}
-            >
-              {preset} {preset === 1 ? 'Question' : 'Questions'}
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* Generated Question Pages List */}

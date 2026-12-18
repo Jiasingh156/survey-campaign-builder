@@ -46,7 +46,7 @@ A production-quality **Survey Campaign Builder** built with React, Vite, and Tai
 ## Key Features
 
 ### 1. Content Editor
-- **Introduction Page:** Dynamic survey page count stepper & presets (`1–20` pages) that automatically creates or removes Question pages while preserving existing edits, plus direct add/remove controls.
+- **Introduction Page:** Dynamic survey page count stepper (`1–20` pages) that automatically creates or removes Question pages while preserving existing edits, plus direct add/remove controls.
 - **Question Pages:**
   - Question Title & Description (Subtitle)
   - Dynamic Options with minimum 2 options enforced, unlimited additions, and option deletion
