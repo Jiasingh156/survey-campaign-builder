@@ -4,7 +4,17 @@ A production-quality **Survey Campaign Builder** built with React, Vite, and Tai
 
 ## Live Demo
 
-- **Deployment Link:** `https://<your-vercel-project>.vercel.app` *(Deploy in one click with Vercel using the instructions below)*
+- **Deployment Link:** https://survey-campaign-builder-six.vercel.app
+- **GitHub Repository:** https://github.com/Jiasingh156/survey-campaign-builder
+
+---
+
+## Architecture & Engineering Highlights
+
+- **Centralized Predictable State (`useReducer` + Context):** All Content and Styling mutations run through typed reducer actions in [`CampaignContext.jsx`](./src/context/CampaignContext.jsx), ensuring instant zero-latency sync with the Live Mobile Preview without prop drilling.
+- **Defensive Persistence & Schema Normalization:** Saved `localStorage` state and imported JSON campaigns pass through `deepMergeDefaults` and `normalizeLoadedCampaign` to sanitize orphaned conditional logic targets, preserve `lottieData`, and surface quota errors cleanly in the header.
+- **Safe Media & Link Handling:** [`LottieRenderer.jsx`](./src/components/ui/LottieRenderer.jsx) clones Lottie JSON payloads before rendering (preventing in-place `lottie-web` mutations) and wraps playback in an Error Boundary; [`normalizeExternalUrl`](./src/utils/styleHelpers.js) blocks unsafe `javascript:`/`data:`/`vbscript:` redirect schemes.
+- **Reusable Design Primitives & Code Splitting:** UI controls (`Accordion`, `ColorInput`, `NumberStepper`, `SpacingBox`, `SegmentedControl`, `ToggleSwitch`) live in `src/components/ui/`, and [`vite.config.js`](./vite.config.js) splits `react-vendor` and `lottie-vendor` chunks for faster initial loads.
 
 ---
 
@@ -120,7 +130,7 @@ survey-campaign-builder/
 
 1. **Clone the repository:**
    ```bash
-   git clone <your-github-repo-url>
+   git clone https://github.com/Jiasingh156/survey-campaign-builder.git
    cd survey-campaign-builder
    ```
 2. **Install dependencies:**
@@ -138,12 +148,8 @@ survey-campaign-builder/
 
 ---
 
-## Vercel Deployment Instructions
+## Deployment
 
-1. Push this project to a GitHub repository.
-2. Go to [vercel.com/new](https://vercel.com/new) and import your repository.
-3. Vercel auto-detects **Vite**:
-   - **Framework Preset:** `Vite`
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. `vercel.json` is already included for clean SPA routing. Click **Deploy** and update the **Live Demo** link above with your deployed URL.
+Deployed on **Vercel** (`Vite` preset, build command `npm run build`, output directory `dist`) with [vercel.json](./vercel.json) configured for SPA routing.
+
+- **Live URL:** https://survey-campaign-builder-six.vercel.app
