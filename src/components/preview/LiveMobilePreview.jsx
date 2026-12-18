@@ -282,7 +282,7 @@ export default function LiveMobilePreview() {
       </div>
 
       {/* Realistic Mobile Phone Mockup */}
-      <div className="relative flex h-[680px] w-[332px] shrink-0 flex-col overflow-hidden rounded-[44px] border-[10px] border-slate-900 bg-white shadow-phone">
+      <div className="relative flex h-[680px] w-full max-w-[332px] shrink-0 flex-col overflow-hidden rounded-[44px] border-[10px] border-slate-900 bg-white shadow-phone">
         {/* Dynamic Island & Status Bar */}
         <div className="relative z-20 flex h-10 shrink-0 items-center justify-between bg-white px-6 pt-1 text-[11px] font-semibold text-slate-900">
           <span>9:41</span>

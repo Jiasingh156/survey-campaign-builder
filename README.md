@@ -4,7 +4,17 @@ A production-quality **Survey Campaign Builder** built with React, Vite, and Tai
 
 ## Live Demo
 
-- **Deployment Link:** `https://<your-vercel-project>.vercel.app` *(Deploy in one click with Vercel using the instructions below)*
+- **Deployment Link:** https://survey-campaign-builder-six.vercel.app
+- **GitHub Repository:** https://github.com/Jiasingh156/survey-campaign-builder
+
+---
+
+## Architecture & Engineering Highlights
+
+- **Centralized Predictable State (`useReducer` + Context API):** All Content and Styling updates are handled through structured reducer actions in [`campaignReducer.js`](./src/context/campaignReducer.js) and [`CampaignContext.jsx`](./src/context/CampaignContext.jsx), enabling predictable state updates and instant Live Mobile Preview synchronization without prop drilling.
+- **Defensive Persistence & Schema Normalization:** Saved `localStorage` state and imported JSON campaigns pass through `deepMergeDefaults` and `normalizeLoadedCampaign` to sanitize orphaned conditional logic targets, preserve `lottieData`, and surface quota errors cleanly in the header.
+- **Safe Media & Link Handling:** [`LottieRenderer.jsx`](./src/components/ui/LottieRenderer.jsx) clones Lottie JSON payloads before rendering (preventing in-place `lottie-web` mutations) and wraps playback in an Error Boundary; [`normalizeExternalUrl`](./src/utils/styleHelpers.js) blocks unsafe `javascript:`/`data:`/`vbscript:` redirect schemes.
+- **Reusable Design Primitives & Code Splitting:** UI controls (`Accordion`, `ColorInput`, `NumberStepper`, `SpacingBox`, `SegmentedControl`, `ToggleSwitch`) live in `src/components/ui/`, and [`vite.config.js`](./vite.config.js) splits `react-vendor` and `lottie-vendor` chunks for faster initial loads.
 
 ---
 
@@ -73,7 +83,10 @@ survey-campaign-builder/
     ├── constants/
     │   └── defaultCampaign.js       # Initial schema, font lists, option layouts, sample Lottie
     ├── context/
-    │   └── CampaignContext.jsx      # Centralized useReducer + Context + localStorage sync
+    │   ├── campaignReducer.js       # Pure state reducer, schema normalizer & logic sanitizer
+    │   └── CampaignContext.jsx      # Context provider & localStorage synchronization
+    ├── tests/
+    │   └── campaign.test.js         # Unit tests for reducer, validation, logic & style helpers
     ├── utils/
     │   ├── fileHelpers.js           # Image DataURL & Lottie JSON validation readers
     │   ├── storage.js               # Safe localStorage persistence helpers
@@ -120,7 +133,7 @@ survey-campaign-builder/
 
 1. **Clone the repository:**
    ```bash
-   git clone <your-github-repo-url>
+   git clone https://github.com/Jiasingh156/survey-campaign-builder.git
    cd survey-campaign-builder
    ```
 2. **Install dependencies:**
@@ -135,15 +148,15 @@ survey-campaign-builder/
    ```bash
    npm run build
    ```
+5. **Run unit tests:**
+   ```bash
+   npm test
+   ```
 
 ---
 
-## Vercel Deployment Instructions
+## Deployment
 
-1. Push this project to a GitHub repository.
-2. Go to [vercel.com/new](https://vercel.com/new) and import your repository.
-3. Vercel auto-detects **Vite**:
-   - **Framework Preset:** `Vite`
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. `vercel.json` is already included for clean SPA routing. Click **Deploy** and update the **Live Demo** link above with your deployed URL.
+Deployed on **Vercel** (`Vite` preset, build command `npm run build`, output directory `dist`) with [vercel.json](./vercel.json) configured for SPA routing.
+
+- **Live URL:** https://survey-campaign-builder-six.vercel.app
