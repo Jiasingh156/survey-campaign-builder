@@ -23,16 +23,26 @@ export default function Accordion({
   };
 
   return (
-    <div className="rounded-xl border border-slate-200/90 bg-white shadow-panel transition-colors hover:border-slate-300/80">
+    <div
+      className={`rounded-xl border bg-white shadow-panel transition-colors ${
+        open ? 'border-slate-300/90' : 'border-slate-200/90 hover:border-slate-300/80'
+      }`}
+    >
       <button
         type="button"
         onClick={handleToggle}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
+        className="flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
       >
         <div className="flex min-w-0 items-center gap-3">
           {Icon && (
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+            <div
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                open
+                  ? 'bg-indigo-50 text-indigo-600'
+                  : 'bg-slate-100 text-slate-600'
+              }`}
+            >
               <Icon className="h-4 w-4" />
             </div>
           )}

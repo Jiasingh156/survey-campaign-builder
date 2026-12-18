@@ -57,8 +57,8 @@ export default function ColorInput({ label, value = '#000000', onChange }) {
       {label && (
         <label className="text-xs font-medium text-slate-600">{label}</label>
       )}
-      <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 shadow-sm focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15">
-        <label className="relative flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded border border-slate-200">
+      <div className="flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 shadow-sm transition hover:border-slate-300 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15">
+        <label className="relative flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-md shadow-inner ring-1 ring-inset ring-black/10">
           <input
             type="color"
             value={normalizedValue}
@@ -71,7 +71,7 @@ export default function ColorInput({ label, value = '#000000', onChange }) {
             aria-label={label || 'Pick color'}
           />
           <span
-            className="h-full w-full rounded-sm"
+            className="h-full w-full"
             style={{ backgroundColor: normalizedValue }}
           />
         </label>
@@ -91,7 +91,7 @@ export default function ColorInput({ label, value = '#000000', onChange }) {
           }}
           maxLength={9}
           spellCheck={false}
-          className="w-full min-w-0 bg-transparent font-mono text-xs text-slate-800 uppercase outline-none"
+          className="w-full min-w-0 bg-transparent font-mono text-xs tabular-nums text-slate-800 uppercase outline-none"
           aria-label={`${label || 'Color'} hex value`}
         />
       </div>

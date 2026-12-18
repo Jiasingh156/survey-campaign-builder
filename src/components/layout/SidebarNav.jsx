@@ -59,14 +59,20 @@ export default function SidebarNav({
       }`}
     >
       {/* Main Tab Switcher */}
-      <div className="border-b border-slate-100 p-3">
-        <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+      <div className="border-b border-slate-200/80 p-3">
+        <div
+          role="tablist"
+          aria-label="Builder mode"
+          className="grid grid-cols-2 gap-1 rounded-xl border border-slate-200/70 bg-slate-100/90 p-1"
+        >
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'content'}
             onClick={() => setActiveTab('content')}
-            className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all ${
+            className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
               activeTab === 'content'
-                ? 'bg-white text-slate-900 shadow-sm'
+                ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/60'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -75,10 +81,12 @@ export default function SidebarNav({
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'styling'}
             onClick={() => setActiveTab('styling')}
-            className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all ${
+            className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
               activeTab === 'styling'
-                ? 'bg-white text-slate-900 shadow-sm'
+                ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/60'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -100,10 +108,10 @@ export default function SidebarNav({
               <button
                 type="button"
                 onClick={selectIntroSection}
-                className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-medium transition ${
+                className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                   activeSection === 'intro'
-                    ? 'bg-indigo-50 text-indigo-700'
-                    : 'text-slate-700 hover:bg-slate-50'
+                    ? 'bg-indigo-50/90 text-indigo-700 ring-1 ring-indigo-200/70'
+                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -142,9 +150,9 @@ export default function SidebarNav({
                       key={q.id}
                       type="button"
                       onClick={() => selectQuestionSection(idx)}
-                      className={`group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition ${
+                      className={`group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                         isActive
-                          ? 'bg-indigo-50 font-semibold text-indigo-700'
+                          ? 'bg-indigo-50/90 font-semibold text-indigo-700 ring-1 ring-indigo-200/70'
                           : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                       }`}
                     >
@@ -174,10 +182,10 @@ export default function SidebarNav({
               <button
                 type="button"
                 onClick={selectThankYouSection}
-                className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-medium transition ${
+                className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                   activeSection === 'thankyou'
-                    ? 'bg-indigo-50 text-indigo-700'
-                    : 'text-slate-700 hover:bg-slate-50'
+                    ? 'bg-indigo-50/90 text-indigo-700 ring-1 ring-indigo-200/70'
+                    : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -214,9 +222,9 @@ export default function SidebarNav({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectStyleSection(item.id)}
-                  className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition ${
+                  className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                     isSelected
-                      ? 'bg-indigo-50 font-semibold text-indigo-700'
+                      ? 'bg-indigo-50/90 font-semibold text-indigo-700 ring-1 ring-indigo-200/70'
                       : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >

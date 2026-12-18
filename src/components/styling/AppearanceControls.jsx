@@ -46,11 +46,11 @@ export default function AppearanceControls({ value, onChange }) {
             <label className="text-xs font-medium text-slate-600">
               Backdrop Opacity
             </label>
-            <span className="font-mono text-xs font-semibold text-slate-800">
+            <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-slate-700">
               {value.backdropOpacity}%
             </span>
           </div>
-          <div className="flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3 shadow-sm">
+          <div className="flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3 shadow-sm transition hover:border-slate-300 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15">
             <input
               type="range"
               min={0}
@@ -59,7 +59,10 @@ export default function AppearanceControls({ value, onChange }) {
               onChange={(e) =>
                 onChange({ backdropOpacity: Number(e.target.value) })
               }
-              className="h-1.5 w-full cursor-pointer accent-indigo-600"
+              style={{
+                background: `linear-gradient(to right, #4F46E5 ${value.backdropOpacity}%, #E2E8F0 ${value.backdropOpacity}%)`,
+              }}
+              className="saas-range w-full cursor-pointer"
               aria-label="Backdrop opacity"
             />
           </div>

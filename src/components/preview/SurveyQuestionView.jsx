@@ -5,6 +5,7 @@ import {
   buildFlexAlignment,
   buildTypographyStyle,
   formatRadius,
+  isDarkColor,
   normalizeExternalUrl,
 } from '../../utils/styleHelpers';
 
@@ -27,6 +28,7 @@ export default function SurveyQuestionView({
   const layout = optionList.layout;
   const isCheckbox = layout === 'checkbox';
   const isAlternative = layout === 'alternative';
+  const isDarkCard = isDarkColor(styling.appearance?.backgroundColor);
 
   const activeRule = question.logicRules.find((r) =>
     selectedOptionIds.includes(r.optionId)
@@ -44,17 +46,29 @@ export default function SurveyQuestionView({
               type="button"
               onClick={onPrevious}
               aria-label="Previous question"
-              className="inline-flex h-6 items-center gap-0.5 rounded-full bg-slate-100 px-2 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-200"
+              className={`inline-flex h-6 items-center gap-0.5 rounded-full px-2 text-[11px] font-semibold transition ${
+                isDarkCard
+                  ? 'bg-white/10 text-slate-200 hover:bg-white/20'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
             >
               <ChevronLeft className="h-3 w-3" />
               <span>Prev</span>
             </button>
           )}
-          <span className="text-[11px] font-semibold text-slate-400">
+          <span
+            className={`text-[11px] font-semibold ${
+              isDarkCard ? 'text-slate-300' : 'text-slate-400'
+            }`}
+          >
             Step {questionIndex + 1} of {totalQuestions}
           </span>
         </div>
-        <div className="h-1.5 w-20 overflow-hidden rounded-full bg-slate-100">
+        <div
+          className={`h-1.5 w-20 overflow-hidden rounded-full ${
+            isDarkCard ? 'bg-white/15' : 'bg-slate-100'
+          }`}
+        >
           <div
             className="h-full rounded-full transition-all duration-300"
             style={{

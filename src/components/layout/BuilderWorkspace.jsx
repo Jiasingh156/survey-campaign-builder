@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import TopHeader from './TopHeader';
 import SidebarNav from './SidebarNav';
 import ContentEditor from '../content/ContentEditor';
@@ -7,9 +7,31 @@ import LiveMobilePreview from '../preview/LiveMobilePreview';
 import { useCampaign } from '../../context/CampaignContext';
 
 export default function BuilderWorkspace() {
-  const { activeTab, setPreviewScreen } = useCampaign();
+  const { activeTab, setPreviewScreen, previewDevice, undo, redo, canUndo, canRedo } =
+    useCampaign();
   const [mobileView, setMobileView] = useState('editor'); // 'editor' | 'preview'
   const [activeStyleSection, setActiveStyleSection] = useState('appearance');
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.isComposing || e.altKey) return;
+      if (!(e.metaKey || e.ctrlKey)) return;
+      if (e.key.toLowerCase() !== 'z') return;
+
+      if (e.shiftKey) {
+        if (canRedo) {
+          e.preventDefault();
+          redo();
+        }
+      } else if (canUndo) {
+        e.preventDefault();
+        undo();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [undo, redo, canUndo, canRedo]);
 
   const handleSelectStyleSection = (sectionId) => {
     setActiveStyleSection(sectionId);
@@ -19,6 +41,11 @@ export default function BuilderWorkspace() {
       setPreviewScreen('question');
     }
   };
+
+  const previewWidthClasses =
+    previewDevice === 'mobile'
+      ? 'lg:w-[410px] xl:w-[450px]'
+      : 'lg:w-[460px] xl:w-[530px] 2xl:w-[580px]';
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-slate-50">
@@ -55,10 +82,10 @@ export default function BuilderWorkspace() {
           </div>
         </main>
 
-        {/* Right Live Mobile Preview */}
+        {/* Right Live Device Preview */}
         <section
-          aria-label="Live Mobile Preview"
-          className={`min-h-0 shrink-0 border-l border-slate-200/90 bg-slate-100/80 lg:flex lg:w-[410px] xl:w-[450px] ${
+          aria-label="Live Campaign Preview"
+          className={`min-h-0 shrink-0 border-l border-slate-200/90 bg-slate-100/80 transition-[width] duration-200 lg:flex ${previewWidthClasses} ${
             mobileView === 'preview' ? 'flex flex-1' : 'hidden'
           }`}
         >

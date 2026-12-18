@@ -18,6 +18,7 @@ import CommentStyleControls from './CommentStyleControls';
 import ButtonStyleGroup from './ButtonStyleGroup';
 import CrossButtonControls from './CrossButtonControls';
 import ThankYouStyleControls from './ThankYouStyleControls';
+import ThemePresetCards from './ThemePresetCards';
 
 export default function StylingEditor({
   activeStyleSection,
@@ -40,6 +41,13 @@ export default function StylingEditor({
     });
   };
 
+  const applyPreset = (presetStyling) => {
+    dispatch({
+      type: 'APPLY_STYLING_PRESET',
+      payload: presetStyling,
+    });
+  };
+
   const toggle = (sectionId) => {
     onChangeStyleSection(activeStyleSection === sectionId ? '' : sectionId);
   };
@@ -55,9 +63,14 @@ export default function StylingEditor({
           Visual Styling & Theme
         </h1>
         <p className="mt-1 text-sm text-slate-500">
-          Every adjustment updates the Live Mobile Preview instantaneously.
+          Choose a preset or fine-tune every visual token with instant live preview sync.
         </p>
       </div>
+
+      <ThemePresetCards
+        currentStyling={styling}
+        onApplyPreset={applyPreset}
+      />
 
       <Accordion
         title="Appearance"

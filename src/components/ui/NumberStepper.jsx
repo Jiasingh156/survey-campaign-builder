@@ -49,7 +49,7 @@ export default function NumberStepper({
   return (
     <div className="flex flex-col gap-1.5">
       {label && <label className="text-xs font-medium text-slate-600">{label}</label>}
-      <div className="flex items-center rounded-lg border border-slate-200 bg-white shadow-sm focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15">
+      <div className="flex h-9 items-center rounded-lg border border-slate-200 bg-white shadow-sm transition hover:border-slate-300 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/15">
         <button
           type="button"
           onClick={() => {
@@ -58,7 +58,7 @@ export default function NumberStepper({
             setDraft(String(committed));
           }}
           disabled={disabled || numeric <= min}
-          className="flex h-8 w-8 shrink-0 items-center justify-center border-r border-slate-100 text-slate-500 transition hover:bg-slate-50 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-full w-8 shrink-0 items-center justify-center rounded-l-lg border-r border-slate-100 text-slate-500 transition hover:bg-slate-50 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
           aria-label={`Decrease ${label || 'value'}`}
         >
           <Minus className="h-3.5 w-3.5" />
@@ -82,7 +82,7 @@ export default function NumberStepper({
                 e.currentTarget.blur();
               }
             }}
-            className="w-full min-w-0 bg-transparent text-center text-xs font-medium text-slate-800 outline-none"
+            className="no-spinner w-full min-w-0 bg-transparent text-center text-xs font-medium tabular-nums text-slate-800 outline-none"
             aria-label={label || 'Numeric input'}
           />
           {unit && <span className="ml-1 text-[11px] text-slate-400">{unit}</span>}
@@ -95,7 +95,7 @@ export default function NumberStepper({
             setDraft(String(committed));
           }}
           disabled={disabled || numeric >= max}
-          className="flex h-8 w-8 shrink-0 items-center justify-center border-l border-slate-100 text-slate-500 transition hover:bg-slate-50 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-full w-8 shrink-0 items-center justify-center rounded-r-lg border-l border-slate-100 text-slate-500 transition hover:bg-slate-50 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
           aria-label={`Increase ${label || 'value'}`}
         >
           <Plus className="h-3.5 w-3.5" />

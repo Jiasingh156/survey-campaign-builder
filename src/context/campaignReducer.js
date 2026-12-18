@@ -1,5 +1,34 @@
 import { createDefaultCampaign, createQuestion } from '../constants/defaultCampaign.js';
 
+export const MAX_HISTORY_LIMIT = 50;
+
+export function areValuesEqual(a, b) {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== typeof b || a === null || b === null) return false;
+  if (typeof a !== 'object') return false;
+
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+
+  if (Array.isArray(a)) {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i += 1) {
+      if (!areValuesEqual(a[i], b[i])) return false;
+    }
+    return true;
+  }
+
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+
+  for (let i = 0; i < keysA.length; i += 1) {
+    const key = keysA[i];
+    if (!Object.prototype.hasOwnProperty.call(b, key)) return false;
+    if (!areValuesEqual(a[key], b[key])) return false;
+  }
+  return true;
+}
+
 export function deepMergeDefaults(saved, defaults) {
   if (!saved || typeof saved !== 'object') return defaults;
   const result = { ...defaults };
@@ -291,6 +320,16 @@ export function campaignReducer(state, action) {
       };
     }
 
+    case 'APPLY_STYLING_PRESET': {
+      const defaults = createDefaultCampaign();
+      const presetStyling = action.payload;
+      if (!presetStyling || typeof presetStyling !== 'object') return state;
+      return {
+        ...state,
+        styling: deepMergeDefaults(presetStyling, defaults.styling),
+      };
+    }
+
     case 'RESET_CAMPAIGN':
       return createDefaultCampaign();
 
@@ -302,4 +341,121 @@ export function campaignReducer(state, action) {
     default:
       return state;
   }
+}
+
+const COALESCE_WINDOW_MS = 700;
+
+function getCoalesceKey(action) {
+  switch (action.type) {
+    case 'SET_CAMPAIGN_NAME':
+      return 'SET_CAMPAIGN_NAME';
+    case 'UPDATE_QUESTION': {
+      const { index, patch } = action.payload || {};
+      if (!patch || typeof patch !== 'object') return null;
+      const keys = Object.keys(patch);
+      const textOnly = keys.every((k) =>
+        ['title', 'description', 'commentPlaceholder', 'submitButtonText'].includes(k)
+      );
+      return textOnly ? `UPDATE_QUESTION:${index}:${keys.sort().join(',')}` : null;
+    }
+    case 'UPDATE_OPTION': {
+      const { questionIndex, optionIndex } = action.payload || {};
+      return `UPDATE_OPTION:${questionIndex}:${optionIndex}`;
+    }
+    case 'UPDATE_LOGIC_RULE': {
+      const { questionIndex, ruleId, patch } = action.payload || {};
+      if (!patch || typeof patch !== 'object') return null;
+      const keys = Object.keys(patch);
+      if (keys.length === 1 && keys[0] === 'redirectUrl') {
+        return `UPDATE_LOGIC_RULE:${questionIndex}:${ruleId}:redirectUrl`;
+      }
+      return null;
+    }
+    case 'UPDATE_THANK_YOU': {
+      const keys = Object.keys(action.payload || {});
+      const textOnly = keys.every((k) =>
+        ['title', 'description', 'ctaText', 'redirectUrl'].includes(k)
+      );
+      return textOnly && keys.length > 0 ? `UPDATE_THANK_YOU:${keys.sort().join(',')}` : null;
+    }
+    case 'UPDATE_STYLING_SECTION': {
+      const { section, patch } = action.payload || {};
+      if (section === 'appearance' && patch && Object.keys(patch).length === 1 && 'backdropOpacity' in patch) {
+        return 'APPEARANCE_BACKDROP_OPACITY';
+      }
+      return null;
+    }
+    default:
+      return null;
+  }
+}
+
+export function createHistoryState(initialCampaign) {
+  return {
+    past: [],
+    present: initialCampaign,
+    future: [],
+    lastEditMeta: null,
+  };
+}
+
+export function campaignHistoryReducer(state, action) {
+  if (action.type === 'UNDO') {
+    if (state.past.length === 0) return state;
+    const previous = state.past[state.past.length - 1];
+    const nextPast = state.past.slice(0, -1);
+    return {
+      past: nextPast,
+      present: previous,
+      future: [state.present, ...state.future].slice(0, MAX_HISTORY_LIMIT),
+      lastEditMeta: null,
+    };
+  }
+
+  if (action.type === 'REDO') {
+    if (state.future.length === 0) return state;
+    const next = state.future[0];
+    const nextFuture = state.future.slice(1);
+    return {
+      past: [...state.past, state.present].slice(-MAX_HISTORY_LIMIT),
+      present: next,
+      future: nextFuture,
+      lastEditMeta: null,
+    };
+  }
+
+  const nextPresent = campaignReducer(state.present, action);
+
+  // Prevent unnecessary duplicate history entries
+  if (nextPresent === state.present || areValuesEqual(nextPresent, state.present)) {
+    return state;
+  }
+
+  const coalesceKey = getCoalesceKey(action);
+  const timestamp = action.meta?.timestamp;
+  const shouldCoalesce =
+    Boolean(coalesceKey) &&
+    typeof timestamp === 'number' &&
+    state.lastEditMeta &&
+    state.lastEditMeta.key === coalesceKey &&
+    timestamp - state.lastEditMeta.timestamp <= COALESCE_WINDOW_MS;
+
+  if (shouldCoalesce) {
+    return {
+      ...state,
+      present: nextPresent,
+      future: [],
+      lastEditMeta: { key: coalesceKey, timestamp },
+    };
+  }
+
+  return {
+    past: [...state.past, state.present].slice(-MAX_HISTORY_LIMIT),
+    present: nextPresent,
+    future: [],
+    lastEditMeta:
+      coalesceKey && typeof timestamp === 'number'
+        ? { key: coalesceKey, timestamp }
+        : null,
+  };
 }

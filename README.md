@@ -59,6 +59,7 @@ A production-quality **Survey Campaign Builder** built with React, Vite, and Tai
   - Title, Subtitle, CTA button text, and Redirect action (`URL Redirect`, `Restart Survey`, `Close Survey`)
 
 ### 2. Styling Editor
+- **Theme Presets:** Four selectable theme cards (**Minimal**, **Modern**, **Elegant**, **Bold**) with live mini card previews that update styling without overwriting survey content.
 - **Appearance:** Card background color, individual 4-corner radii (`TL`, `TR`, `BL`, `BR`), display delay (`0–15s`), backdrop color, and backdrop opacity.
 - **Question Title & Subtitle Styling:** Text color, font family, font size, font weight, font style toggles (`Bold`, `Italic`, `Underline`), alignment (`Left`, `Center`, `Right`), and 4-side margins.
 - **Option List & State Styling:**
@@ -70,12 +71,14 @@ A production-quality **Survey Campaign Builder** built with React, Vite, and Tai
 - **Cross Button Styling:** Enable/disable toggle, 5 predefined button styles, custom icon upload (`SVG/PNG/JPG/GIF`), cross/fill/stroke colors, size, and 4-side margins.
 - **Thank You Page Styling:** Title & Subtitle typography/margins, uploaded image width/height/margins, and full Thank You CTA button styling.
 
-### 3. Live Mobile Preview
+### 3. Live Preview & Productivity Utilities
+- **Device Preview Modes:** **Mobile** (default), **Tablet**, and **Desktop** viewports with proportional auto-scaling and device chrome
 - Zero-latency real-time updates across all Content and Styling controls
 - Interactive single-select (Radio / Filled / Alternative) & multi-select (Checkbox) option selection
 - Live editable Additional Comments, Previous/Next step navigation, progress bar, and Conditional Logic evaluation
 - Cross button dismiss & reopen flow, Display Delay countdown simulator, and Thank You Page CTA redirect simulation
-- Bonus utilities: Campaign JSON Export/Import, inline campaign renaming, and Reset to Defaults
+- **Undo / Redo:** Toolbar buttons and keyboard shortcuts (`Ctrl+Z` / `Cmd+Z` and `Ctrl+Shift+Z` / `Cmd+Shift+Z`) backed by `useReducer` history with edit coalescing
+- **Validated JSON Import / Export:** Strict schema validation, normalization, unsafe URL/media sanitization, inline campaign renaming, and Reset to Defaults
 
 ---
 
@@ -96,13 +99,15 @@ survey-campaign-builder/
     ├── main.jsx
     ├── index.css
     ├── constants/
-    │   └── defaultCampaign.js       # Initial schema, font lists, option layouts, sample Lottie
+    │   ├── defaultCampaign.js       # Initial schema, font lists, option layouts, sample Lottie
+    │   └── stylingPresets.js        # Minimal, Modern, Elegant & Bold styling preset themes
     ├── context/
-    │   ├── campaignReducer.js       # Pure state reducer, schema normalizer & logic sanitizer
+    │   ├── campaignReducer.js       # Pure state reducer, undo/redo history, schema normalizer & logic sanitizer
     │   └── CampaignContext.jsx      # Context provider & localStorage synchronization
     ├── tests/
-    │   └── campaign.test.js         # Unit tests for reducer, validation, logic & style helpers
+    │   └── campaign.test.js         # Unit tests for reducer, undo/redo, presets, import/export & style helpers
     ├── utils/
+    │   ├── campaignSerialization.js # Strict JSON import validation, normalization & export builder
     │   ├── fileHelpers.js           # Image DataURL & Lottie JSON validation readers
     │   ├── storage.js               # Safe localStorage persistence helpers
     │   └── styleHelpers.js          # Style object builders for typography, buttons, radii, margins
@@ -130,6 +135,7 @@ survey-campaign-builder/
         │   ├── OptionStyleControls.jsx
         │   ├── StylingEditor.jsx
         │   ├── ThankYouStyleControls.jsx
+        │   ├── ThemePresetCards.jsx
         │   └── TypographyStyleGroup.jsx
         └── ui/
             ├── Accordion.jsx

@@ -29,6 +29,27 @@ export function hexToRgba(hex, opacityPercent = 100) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
+export function isDarkColor(hex) {
+  if (!hex || typeof hex !== 'string') return false;
+  const clean = hex.replace('#', '');
+  const full =
+    clean.length === 3
+      ? clean
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : clean.slice(0, 6);
+  if (full.length !== 6) return false;
+  const num = parseInt(full, 16);
+  if (Number.isNaN(num)) return false;
+  const r = (num >> 16) & 255;
+  const g = (num >> 8) & 255;
+  const b = num & 255;
+  // Relative luminance (sRGB)
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance < 0.5;
+}
+
 export function buildTypographyStyle(cfg = {}, includeMargin = true) {
   const weight = cfg.bold
     ? Number(cfg.fontWeight || 400) >= 700
